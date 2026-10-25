@@ -7,9 +7,7 @@
 - Skills:
   - `human-writing`: Sahil's human text skill
   - `casual-voice`: spoken register for terminal, chat, and personas
-  - `readme`: my README conventions
-  - `phosphor-icons`: icon patterns
-  - `no-mistakes`: validation via the `no-mistakes` CLI
+  - `short-responses`: concise technical replies and step-by-step planning
 - `./rebuild.sh` applies the Nix config to my Mac. It's macOS-only and exits before changing anything elsewhere.
 - Homebrew keeps unlisted packages.
 - Menu bar runs on Vorssaint (keep-awake, Dynamic Island, window snapping), installed as a cask.
