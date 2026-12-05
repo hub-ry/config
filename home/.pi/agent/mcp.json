@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "peekaboo": {
+      "command": "~/.pi/agent/bin/pi-peekaboo-mcp",
+      "exposure": "codemode",
+      "description": "Inspect and control macOS apps using Peekaboo's shared Bridge.",
+      "toolExposure": {
+        "agent": "hidden",
+        "analyze": "hidden"
+      }
+    }
+  }
+}

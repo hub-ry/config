@@ -1,4 +1,4 @@
-{ config, pkgs,... }:
+{ config, lib, pkgs, ... }:
 
 let
   dotfiles = "${config.home.homeDirectory}/github/dotfiles";
@@ -9,29 +9,21 @@ in
   home.homeDirectory = "/Users/ryanhubbart";
   home.stateVersion = "24.11";
   home.packages = with pkgs; [
-    # cli i use constantly
-    ripgrep   # fast search
-    fd        # fast find
-    fzf       # fuzzy finder
-    jq        # json on the command line
+    ripgrep
+    fd
+    fzf
+    jq
     lazygit
-    neovim
-    # the font everything renders in
     nerd-fonts.hack
   ];
   fonts.fontconfig.enable = true;
-  home.sessionVariables.EDITOR = "nvim";
-
-    # Add this block right here:
-  home.sessionPath = [
-    "/Users/ryanhubbart/.local/bin"
-  ];
-
+  home.sessionVariables.EDITOR = "zed --wait";
+  home.sessionPath = [ "${config.home.homeDirectory}/.local/bin" ];
 
   programs.zsh = {
     enable = true;
-    autosuggestion.enable = true;      # ghost text from history
-    syntaxHighlighting.enable = true;  # commands turn green when valid
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
     initContent = ''
       bindkey '^f' autosuggest-accept
     '';
@@ -41,8 +33,6 @@ in
       push = "git push";
       pull = "git pull";
       m = "git switch main";
-      cc = "claude";
-      co = "codex";
     };
   };
 
@@ -59,31 +49,28 @@ in
     };
   };
 
-  # Edit-in-place: the real file stays in my repo, ~/.config just points at it.
-  home.file.".config/wezterm".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/wezterm";
-  home.file.".config/nvim".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/nvim";
-  home.file.".config/herdr".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr";
-  home.file.".claude/settings.json".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/settings.json";
-
-  home.file.".claude/CLAUDE.md".source =
+  home.file.".pi/agent/AGENTS.md".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
-  home.file.".codex/AGENTS.md".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
-  home.file.".config/opencode/AGENTS.md".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
-  home.file.".gemini/config/GEMINI.md".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
-
-  # Agent skills across Claude, Gemini, and general agents
-  home.file.".claude/skills".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/skills";
   home.file.".agents/skills".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/skills";
-  home.file.".gemini/config/skills".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/skills";
+  home.file.".pi/agent/bin/pi-peekaboo-mcp" = {
+    source = pkgs.replaceVars ./home/.pi/agent/peekaboo-mcp.py {
+      python = "${pkgs.python3}/bin/python3";
+    };
+    executable = true;
+  };
+
+  # Pi and Zed write these files; seed them without taking ownership.
+  home.activation.seedEditorSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    seed_settings() {
+      if [[ ! -e "$2" && ! -L "$2" ]]; then
+        run mkdir -p "$(dirname "$2")"
+        run install -m 600 "$1" "$2"
+      fi
+    }
+    seed_settings ${./home/.pi/agent/settings.json} "$HOME/.pi/agent/settings.json"
+    seed_settings ${./home/.pi/agent/mcp.json} "$HOME/.pi/agent/mcp.json"
+    seed_settings ${./home/.config/zed/settings.json} "$HOME/.config/zed/settings.json"
+  '';
 }
 

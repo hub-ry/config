@@ -14,8 +14,17 @@ result-*
 *.save
 .DS_Store
 
-# Anthropic-managed skill bundles - auto-synced per account, UUID-keyed, 4MB
+# App-installed skills and account-synced bundles stay local.
+home/skills/browseros-neo/
 home/skills/synced/
+
+# Only portable Pi defaults belong here, never live settings or auth state.
+home/.pi/agent/*
+!home/.pi/agent/settings.json
+!home/.pi/agent/mcp.json
+!home/.pi/agent/peekaboo-mcp.py
+home/.config/zed/*
+!home/.config/zed/settings.json
 
 # Agent credentials and machine-local runtime state are never portable config.
 home/.omp/

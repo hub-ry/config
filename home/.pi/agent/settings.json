@@ -1,0 +1,7 @@
+{
+  "skills": [
+    "!skills/**",
+    "+skills/rex/SKILL.md",
+    "+skills/browseros-neo/SKILL.md"
+  ]
+}
