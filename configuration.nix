@@ -5,7 +5,7 @@
   nix.enable = false;
 
   nixpkgs.config.allowUnfree = true;
-  nixpkgs.hostPlatform = "aarch64-darwin"; # use x86_64-darwin for Intel CPU
+  nixpkgs.hostPlatform = "aarch64-darwin";
 
   system.primaryUser = user;
   users.users.ryanhubbart = {
@@ -16,52 +16,41 @@
   system.defaults = {
     NSGlobalDomain = {
       AppleInterfaceStyle = "Dark";
-      KeyRepeat = 2;          # fast key repeat
-      InitialKeyRepeat = 15;  # short delay before repeat
-      _HIHideMenuBar = true;  # auto-hide the menu bar
+      KeyRepeat = 2;
+      InitialKeyRepeat = 15;
+      _HIHideMenuBar = true;
       AppleShowAllExtensions = true;
     };
     dock.autohide = true;
-    finder.FXPreferredViewStyle = "Nlsv";  # list view by default
-    finder.CreateDesktop = false;          # clean desktop
-    trackpad.Clicking = true;              # tap to click
+    finder.FXPreferredViewStyle = "Nlsv";
+    finder.CreateDesktop = false;
+    trackpad.Clicking = true;
   };
+
   nix-homebrew = {
     enable = true;
     inherit user;
   };
+
   homebrew = {
     enable = true;
-    onActivation.cleanup = "none"; # keep packages and application data
+    onActivation.cleanup = "none"; # keep unlisted packages and app data
     onActivation.autoUpdate = true;
     brews = [
-      "dart"
-      "emacs-plus@29"
-      "girara"
-      "ncurses"
-      "openclaw/tap/peekaboo"
-      "openssl@3"
-      "pcre2"
+      "cloudflared"
+      "ffmpeg"
+      "gh"
+      "glow"
       "pngpaste"
       "pnpm"
-      "postgresql@18"
       "python@3.12"
-      "python@3.14"
-      "ranger"
       "ripgrep"
-      "sass"
-      "stripe/stripe-cli/stripe"
-      "stylua"
-      "tmux"
-      "watchman"
+      "uv"
       "wget"
       "yt-dlp"
-      "zathura"
-      "zathura-pdf-poppler"
     ];
     casks = [
-      "qownnotes"
-      "skim"
+      "opensuperwhisper"
       "vorssaint"
     ];
   };

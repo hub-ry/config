@@ -58,18 +58,12 @@ in
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
   home.file.".codex/AGENTS.md".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
-  home.file.".pi/agent/AGENTS.md".source =
+  home.file.".gemini/config/GEMINI.md".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
   home.file.".agents/skills".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/skills";
-  home.file.".pi/agent/bin/pi-peekaboo-mcp" = {
-    source = pkgs.replaceVars ./home/.pi/agent/peekaboo-mcp.py {
-      python = "${pkgs.python3}/bin/python3";
-    };
-    executable = true;
-  };
 
-  # Pi and Zed write these files; seed them without taking ownership.
+  # Zed writes its own settings; seed once without taking ownership.
   home.activation.seedEditorSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     seed_settings() {
       if [[ ! -e "$2" && ! -L "$2" ]]; then
@@ -77,9 +71,6 @@ in
         run install -m 600 "$1" "$2"
       fi
     }
-    seed_settings ${./home/.pi/agent/settings.json} "$HOME/.pi/agent/settings.json"
-    seed_settings ${./home/.pi/agent/mcp.json} "$HOME/.pi/agent/mcp.json"
     seed_settings ${./home/.config/zed/settings.json} "$HOME/.config/zed/settings.json"
   '';
 }
-
