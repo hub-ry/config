@@ -9,8 +9,12 @@
 - Never manually modify CHANGELOG.md files or any files that are marked as auto-generated
 - When making technical decisions, do not give much weight to development cost.
   Instead, prefer quality, simplicity, robustness, scalability, and long term maintainability.
-- When doing bug fixes, always start with reproducing the bug in an E2E setting as closely aligned with how an end user would experience it as possible.
-  This makes sure you find the real problem so your fix will actually solve it.
+- Delete as you add. Retire superseded prototypes, dead flags, and unused scripts as soon as a cleaner design wins instead of letting them pile up.
+- Keep commits small and single-purpose: one fix, invariant, or refactor per commit rather than giant multi-feature dumps.
+- When doing bug fixes or locking down invariants, start red -> green: write a failing test through the real user boundary (HTTP, UI, or CLI - not straight to the DB), watch it fail, then fix it.
+- Verify every README or doc claim end-to-end before writing it: never claim a feature, metric, or audit field is logged until the frontend, backend, and storage layers all send and persist it together.
+- Protect localhost servers by default: any local `POST` endpoint that mutates state or triggers paid APIs must enforce localhost `Host`, matching `Origin`, and `Content-Type: application/json`.
+- Protect data and evaluation hygiene: never mix already-voted training rows into live recommendations, use out-of-fold scores for stacking or archived training rows, use uniform-random presentation order for blind evals, and write generated caches/artifacts atomically (`temp -> fsync -> os.replace`).
 - When end-to-end testing a product, be picky about the UI you see and be obsessed with pixel perfection.
   If something clearly looks off, even if it is not directly related to what you are doing, try to get it fixed along the way.
 - Apply that same high standard to engineering excellence: lint, test failures, and test flakiness.
@@ -18,10 +22,8 @@
 
 ## Local workflow
 
-- Use Pi in Rex for fast coding sessions and Zed for slower, hands-on editing. Use Rex's CLI to manage sessions, tabs, and panes.
-- For macOS desktop tasks, use Peekaboo MCP through Pi's `codemode`. Inspect tool schemas first, use fresh screenshots or accessibility snapshots, and verify each action. Focus the intended window before typing and use foreground delivery. Check the result before retrying an uncertain action; use `set_value` when asked to edit a field in the background.
-- Interpret screenshots with the selected Pi model. Peekaboo's separate `agent` and `analyze` tools are hidden.
-- `acp/gemini` uses the official `agy acp` client and the existing Purdue enterprise sign-in, when configured.
+- Use Rex with whichever native LLM CLI fits the task (`claude`, `codex`, `agy`) for fast coding sessions, and Zed for slower, hands-on editing. Use Rex's CLI (`rex`) to manage sessions, tabs, and panes.
+- For macOS desktop tasks, inspect tool schemas first, use fresh screenshots or accessibility snapshots, and verify each action. Focus the intended window before typing and use foreground delivery. Check the result before retrying an uncertain action.
 
 ## Writing
 
